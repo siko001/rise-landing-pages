@@ -87,10 +87,13 @@ try {
 		$colored = Renderer::render( $block, array( 'heading' => 'Choose <span class="rise-lp__text-color" data-rise-text-color="#61FFD6" style="position:fixed;color:red" onclick="alert(1)">well</span>' ) );
 		$assert( false !== strpos( $colored, 'class="rise-lp__text-color"' ) && false !== strpos( $colored, 'data-rise-text-color="#61FFD6"' ) && false !== strpos( $colored, 'style="--rise-inline-text-color:#61FFD6"' ) && false === strpos( $colored, 'position:fixed' ) && false === strpos( $colored, 'onclick=' ), $block . ' heading keeps only a validated selected text colour' );
 		$inline_eyebrow = Renderer::render( $block, array( 'eyebrow' => 'Our <span class="rise-lp__text-color" data-rise-text-color="#EC1C2B" style="position:fixed" onclick="alert(1)">services</span>' ) );
-		$assert( false !== strpos( $inline_eyebrow, 'Our <span class="rise-lp__text-color" data-rise-text-color="#EC1C2B" style="--rise-inline-text-color:#EC1C2B">services</span>' ) && false === strpos( $inline_eyebrow, 'position:fixed' ) && false === strpos( $inline_eyebrow, 'onclick=' ), $block . ' supporting text keeps a safely selected inline colour' );
+		// The HTML processor can output attributes in a different order between WordPress versions.
+		$processor = new WP_HTML_Tag_Processor( $inline_eyebrow );
+		$assert( $processor->next_tag( 'SPAN' ) && $processor->has_class( 'rise-lp__text-color' ) && '#EC1C2B' === $processor->get_attribute( 'data-rise-text-color' ) && '--rise-inline-text-color:#EC1C2B' === $processor->get_attribute( 'style' ) && false !== strpos( $inline_eyebrow, '>services</span>' ) && false === strpos( $inline_eyebrow, 'position:fixed' ) && false === strpos( $inline_eyebrow, 'onclick=' ), $block . ' supporting text keeps a safely selected inline colour' );
 		$body_key = in_array( $block, array( 'hero', 'cta' ), true ) ? 'description' : 'intro';
 		$inline_body = Renderer::render( $block, array( $body_key => 'Read <span class="rise-lp__text-color" data-rise-text-color="#002E75">more</span>' ) );
-		$assert( false !== strpos( $inline_body, 'Read <span class="rise-lp__text-color" data-rise-text-color="#002E75" style="--rise-inline-text-color:#002E75">more</span>' ), $block . ' introduction or description keeps a selected inline colour' );
+		$processor = new WP_HTML_Tag_Processor( $inline_body );
+		$assert( $processor->next_tag( 'SPAN' ) && $processor->has_class( 'rise-lp__text-color' ) && '#002E75' === $processor->get_attribute( 'data-rise-text-color' ) && '--rise-inline-text-color:#002E75' === $processor->get_attribute( 'style' ) && false !== strpos( $inline_body, '>more</span>' ), $block . ' introduction or description keeps a selected inline colour' );
 		$legacy_color = Renderer::render( $block, array( 'textColor' => 'red' ) );
 		$assert( false === strpos( $legacy_color, '--rise-eyebrow-color:' ) && false === strpos( $legacy_color, '--rise-heading-color:' ) && false === strpos( $legacy_color, '--rise-intro-color:' ), $block . ' ignores the removed block-wide text colour setting' );
 	}

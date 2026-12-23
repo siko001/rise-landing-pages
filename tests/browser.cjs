@@ -71,7 +71,7 @@ const check = ( ok, message ) => { assert( ok, message ); checks.push( message )
   await page.waitForFunction(()=>window.wp?.data?.select('core/block-editor')?.getBlocks().length===6, {timeout:30000});
   const editor = await page.evaluate(()=>({names:wp.data.select('core/block-editor').getBlocks().map(b=>b.name), allowed:wp.data.select('core/block-editor').getSettings().allowedBlockTypes, meta:wp.data.select('core/editor').getEditedPostAttribute('meta'),removable:wp.data.select('core/block-editor').getBlocks().every(b=>wp.data.select('core/block-editor').canRemoveBlock(b.clientId))}));
   check(editor.names.length === 6 && editor.names.every(n=>n.startsWith('rise-landing/')), 'Add Landing Page opens Gutenberg with six custom blocks');
-  check(Array.isArray(editor.allowed)&&editor.allowed.length===9&&editor.allowed.every(n=>n.startsWith('rise-landing/')), 'Live Gutenberg allow-list contains Rise blocks and the Hero child block');
+  check(Array.isArray(editor.allowed)&&editor.allowed.length===10&&editor.allowed.includes('rise-landing/form')&&editor.allowed.every(n=>n.startsWith('rise-landing/')), 'Live Gutenberg allow-list contains Rise blocks including Form and the Hero child block');
   check(editor.meta._rise_landing_page === true && editor.removable, 'Live editor has page marker and allows section removal');
   const heroFeatures=await page.evaluate(()=>({size:!!wp.data.select('core/rich-text')?.getFormatType?.('rise-landing/size'),second:wp.blocks.getBlockType('rise-landing/hero').attributes.secondaryStyle?.default}));
   check(heroFeatures.size&&heroFeatures.second==='outline','Hero inline size and second button controls are registered');

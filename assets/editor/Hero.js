@@ -22,6 +22,7 @@ import {
 	INLINE_FORMATS,
 	MediaPreview,
 	SectionFrame,
+	TextAlignmentControl,
 } from './common';
 
 const SPACER_SLOTS = [
@@ -352,26 +353,8 @@ export default function Hero( { attributes, setAttributes, clientId } ) {
 							/>
 						</>
 					) }
-					<SelectControl
-						label={ __( 'Text alignment', 'rise-landing-pages' ) }
-						value={ attributes.alignment }
-						options={ [
-							{
-								label: __( 'Left', 'rise-landing-pages' ),
-								value: 'left',
-							},
-							{
-								label: __( 'Centred', 'rise-landing-pages' ),
-								value: 'center',
-							},
-							{
-								label: __( 'Right', 'rise-landing-pages' ),
-								value: 'right',
-							},
-						] }
-						onChange={ ( alignment ) =>
-							setAttributes( { alignment } )
-						}
+					<TextAlignmentControl
+						{ ...{ attributes, setAttributes } }
 					/>
 				</PanelBody>
 			</InspectorControls>

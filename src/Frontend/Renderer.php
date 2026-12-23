@@ -7,6 +7,8 @@
 
 namespace RiseLandingPages\Frontend;
 
+use RiseLandingPages\Blocks\Registry;
+use RiseLandingPages\Pages;
 use RiseLandingPages\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -20,7 +22,7 @@ class Renderer {
 			return '';
 		}
 		$name = str_replace( 'rise-landing/', '', (string) $name );
-		if ( ! in_array( $name, array( 'hero', 'services', 'process', 'benefits', 'faq', 'cta', 'spacer', 'separator' ), true ) ) {
+		if ( ! in_array( $name, Registry::NAMES, true ) ) {
 			return '';
 		}
 		if ( 'spacer' === $name ) {
@@ -31,7 +33,10 @@ class Renderer {
 		if ( 'separator' === $name ) {
 			return self::separator( $attributes );
 		}
-		$html = in_array( $name, array( 'hero', 'services', 'process' ), true ) ? self::$name( $attributes, $block ) : self::$name( $attributes );
+		$html = in_array( $name, array( 'hero', 'services', 'process', 'form' ), true ) ? self::$name( $attributes, $block ) : self::$name( $attributes );
+		if ( '' === $html ) {
+			return '';
+		}
 		$style = '';
 		if ( 'hero' === $name ) {
 			$style .= '--rise-hero-min-height:' . self::number( $attributes, 'minHeight', 560, 320, 1200 ) . 'px;';
@@ -52,8 +57,11 @@ class Renderer {
 			$style .= '--rise-overlay-color:' . $overlay_color . ';';
 			$style .= '--rise-overlay-text:' . ( sanitize_hex_color( self::value( $attributes, 'overlayTextColor' ) ) ?: '#ffffff' ) . ';';
 		}
-		if ( in_array( $name, array( 'services', 'process', 'benefits', 'faq', 'cta' ), true ) ) {
+		if ( 'hero' !== $name ) {
 			$style .= '--rise-section-heading-leading:' . self::number( $attributes, 'headingLeading', 1.14, 0.7, 1.5 ) . ';';
+		}
+		if ( 'form' === $name ) {
+			$style .= '--rise-form-width:' . self::number( $attributes, 'formWidth', 720, 320, 1860 ) . 'px;';
 		}
 		if ( in_array( $name, array( 'services', 'process', 'benefits', 'faq' ), true ) ) {
 			$style .= '--rise-card-heading-leading:' . self::number( $attributes, 'cardHeadingLeading', 'faq' === $name ? 1.5 : 1.25, 0.7, 1.8 ) . ';';
@@ -707,6 +715,50 @@ class Renderer {
 			$html .= '</div></div></div>';
 		}
 		return $html . '</div></div></div></div></section>';
+	}
+
+	/** Custom HTML lives in the post body, where WordPress applies KSES on save. */
+	private static function form( $attributes, $block ) {
+		$page_id = get_the_ID();
+		if ( ! Pages::is_landing( $page_id ) || Pages::is_editor_chrome_preview( $page_id ) || is_admin() ) {
+			return '';
+		}
+		$id = wp_unique_id( 'rise-form-' );
+		// Never render a JSON attribute as HTML, even for an authenticated REST request.
+		$embed = trim( $block->inner_html ?? '' );
+		$provider = self::value( $attributes, 'teamupProviderId' );
+		$form_id = strtolower( self::value( $attributes, 'teamupFormId' ) );
+		if ( $provider || $form_id ) {
+			if ( ! preg_match( '/^[1-9][0-9]{0,14}$/D', $provider ) || ! wp_is_uuid( $form_id ) ) {
+				return '';
+			}
+			wp_enqueue_script( 'rise-landing-teamup', 'https://teamupstatic.com/teamup.js', array(), null, true );
+			wp_enqueue_script( 'rise-landing-forms', RISE_LP_URL . 'assets/forms.js', array( 'rise-landing-teamup' ), filemtime( RISE_LP_PATH . 'assets/forms.js' ), true );
+			$embed = '<div id="' . esc_attr( $id . '-widget' ) . '" data-rise-teamup="' . esc_attr( $provider ) . '" data-form-id="' . esc_attr( $form_id ) . '" data-form-title="' . esc_attr__( 'Contact form', 'rise-landing-pages' ) . '" role="status" hidden>' . esc_html__( 'The form could not load. Please refresh the page or contact us directly.', 'rise-landing-pages' ) . '</div>';
+			$embed .= '<noscript>' . esc_html__( 'Please enable JavaScript to load the contact form.', 'rise-landing-pages' ) . '</noscript>';
+		}
+		if ( '' === $embed ) {
+			return '';
+		}
+		$layout = self::value( $attributes, 'layout' );
+		$layout = in_array( $layout, array( 'left', 'right', 'only' ), true ) ? $layout : 'below';
+		$alignment = self::value( $attributes, 'alignment' );
+		$alignment = in_array( $alignment, array( 'center', 'right' ), true ) ? $alignment : 'left';
+		$background = self::value( $attributes, 'formBackground' );
+		$background = in_array( $background, array( 'surface', 'white' ), true ) ? $background : 'none';
+		$style_fields = ! $form_id && ( ! isset( $attributes['styleFields'] ) || $attributes['styleFields'] );
+		$has_copy = '' !== trim( self::value( $attributes, 'eyebrow' ) . self::value( $attributes, 'heading' ) . self::value( $attributes, 'intro' ) );
+		if ( ! $has_copy ) {
+			$layout = 'only';
+		}
+		$show_header = 'only' !== $layout;
+		$html = self::section_open( 'form', $show_header ? $attributes : array(), $id );
+		$html .= '<div class="rise-lp__form-layout rise-lp__form-layout--' . esc_attr( $layout ) . ' rise-lp__form-text--' . esc_attr( $alignment ) . '">';
+		if ( $show_header ) {
+			$html .= self::section_header( $attributes, $id );
+		}
+		$html .= '<div class="rise-lp__form-embed rise-lp__form-embed--' . esc_attr( $background ) . ( $style_fields ? ' rise-lp__form-embed--styled' : '' ) . '">';
+		return $html . $embed . '</div></div></div></section>';
 	}
 
 	private static function cta( $attributes ) {

@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rise-landing/form",
+	"version": "1.0.0",
+	"title": "Rise Form & HTML",
+	"category": "rise-landing",
+	"icon": "feedback",
+	"description": "Embed a CRM form or HTML widget below or beside an editable introduction.",
+	"keywords": [ "embed", "CRM", "iframe" ],
+	"textdomain": "rise-landing-pages",
+	"editorScript": "rise-landing-editor",
+	"example": {
+		"attributes": {},
+		"viewportWidth": 500
+	},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false
+	},
+	"attributes": {
+		"hidden": { "type": "boolean", "default": false },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "Get in touch" },
+		"intro": { "type": "string", "default": "" },
+		"embed": { "type": "string", "source": "raw", "default": "" },
+		"teamupProviderId": { "type": "string", "default": "" },
+		"teamupFormId": { "type": "string", "default": "" },
+		"layout": {
+			"type": "string",
+			"default": "below",
+			"enum": [ "below", "right", "left", "only" ]
+		},
+		"alignment": {
+			"type": "string",
+			"default": "left",
+			"enum": [ "left", "center", "right" ]
+		},
+		"formWidth": { "type": "number", "default": 720 },
+		"formBackground": {
+			"type": "string",
+			"default": "none",
+			"enum": [ "none", "surface", "white" ]
+		},
+		"styleFields": { "type": "boolean", "default": true },
+		"sectionBackground": {
+			"type": "string",
+			"default": "none",
+			"enum": [ "none", "white", "offwhite", "surface", "black" ]
+		},
+		"headingFont": { "type": "string", "default": "judge", "enum": [ "judge", "poppins" ] },
+		"headingLeading": { "type": "number", "default": 1.14 }
+	}
+}

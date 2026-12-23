@@ -4,7 +4,7 @@ namespace RiseLandingPages\Blocks;
 use RiseLandingPages\Frontend\Renderer;
 
 final class Registry {
-	const NAMES = array( 'hero', 'services', 'process', 'benefits', 'faq', 'cta', 'spacer', 'separator' );
+	const NAMES = array( 'hero', 'services', 'process', 'benefits', 'faq', 'cta', 'spacer', 'separator', 'form' );
 
 	public function register() {
 		add_action( 'init', array( $this, 'blocks' ) );
@@ -31,7 +31,7 @@ final class Registry {
 
 	public static function default_content() {
 		$blocks = array();
-		foreach ( array_diff( self::NAMES, array( 'spacer', 'separator' ) ) as $name ) {
+		foreach ( array_diff( self::NAMES, array( 'spacer', 'separator', 'form' ) ) as $name ) {
 			$blocks[] = array( 'blockName' => 'rise-landing/' . $name, 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() );
 		}
 		/** Filter parsed WordPress blocks before serializing the new draft. */

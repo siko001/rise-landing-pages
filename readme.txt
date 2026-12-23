@@ -4,14 +4,16 @@ Tags: landing-pages, block-editor, campaign, pages
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.83
+Stable tag: 1.1.84
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Branded landing pages with eight structured native Gutenberg blocks.
+Branded landing pages with nine structured native Gutenberg blocks.
 
 == Description ==
 Create normal WordPress pages with a guided block editor, brand presets, optional website header/footer, image and video heroes, swipeable services, animated FAQs, spacers, and draft duplication. No ACF or theme framework dependency.
+
+Insert Rise Form & HTML to embed a TeamUp lead form or another trusted provider's widget below or beside the introduction, or on its own. WordPress unfiltered HTML permission is required for custom scripts and iframes.
 
 == Installation ==
 1. Upload and activate Rise Landing Pages.
@@ -19,6 +21,10 @@ Create normal WordPress pages with a guided block editor, brand presets, optiona
 3. Choose Add Landing Page, edit the default sections, and publish.
 
 == Changelog ==
+= 1.1.84 =
+* Add Rise Form & HTML for TeamUp lead forms and other trusted HTML, iframe and script embeds across all presets.
+* Place the form below the title, on either side of the text or on its own. Align the introduction left by default, centred or right.
+
 = 1.1.83 =
 * Add right-aligned Hero text, descriptions, optional messages and buttons in the editor and frontend.
 

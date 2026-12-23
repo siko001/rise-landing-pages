@@ -194,6 +194,7 @@ export function SectionFrame( { attributes, setAttributes, title, children } ) {
 									'rise-landing-pages'
 								),
 								__( 'Call to action', 'rise-landing-pages' ),
+								__( 'Form & HTML', 'rise-landing-pages' ),
 								__( 'Benefits', 'rise-landing-pages' ),
 								__( 'How it works', 'rise-landing-pages' ),
 							].includes( title )
@@ -275,6 +276,24 @@ export function SectionFrame( { attributes, setAttributes, title, children } ) {
 				{ children }
 			</div>
 		</>
+	);
+}
+
+export function TextAlignmentControl( { attributes, setAttributes } ) {
+	return (
+		<SelectControl
+			label={ __( 'Text alignment', 'rise-landing-pages' ) }
+			value={ attributes.alignment }
+			options={ [
+				{ label: __( 'Left', 'rise-landing-pages' ), value: 'left' },
+				{
+					label: __( 'Centred', 'rise-landing-pages' ),
+					value: 'center',
+				},
+				{ label: __( 'Right', 'rise-landing-pages' ), value: 'right' },
+			] }
+			onChange={ ( alignment ) => setAttributes( { alignment } ) }
+		/>
 	);
 }
 

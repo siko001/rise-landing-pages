@@ -18,7 +18,7 @@ INCLUDE = (
 REQUIRED = (
     'build/editor.js', 'build/editor.asset.php', 'build/editor.css',
     'build/editor-rtl.css', 'build/smooth-scroll.js', 'build/smooth-scroll.asset.php',
-    'assets/frontend.css', 'assets/frontend.js', 'assets/admin-list.js',
+    'assets/frontend.css', 'assets/frontend.js', 'assets/forms.js', 'assets/admin-list.js',
     'assets/chrome-preview-frame.js', 'assets/editor-divi.css',
     'assets/judge-font.css', 'assets/fonts/F37Judge-Bold.ttf',
     'assets/marquee.js', 'assets/media.js', 'assets/settings.css', 'assets/settings.js',

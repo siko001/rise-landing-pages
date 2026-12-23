@@ -82,10 +82,10 @@ try {
 	$assert( 'minimal' === get_post_meta( $custom_id, '_rise_landing_header', true ) && 'hidden' === get_post_meta( $custom_id, '_rise_landing_footer', true ) && 'minimal' === Pages::chrome_choice( $custom_id, 'header' ) && 'hidden' === Pages::chrome_choice( $custom_id, 'footer' ), 'New drafts use the configured header and footer independently' );
 	$assert( 'site' === Pages::chrome_choice( $id, 'header' ) && 'site' === Pages::chrome_choice( $id, 'footer' ), 'Changing new page defaults does not alter an existing draft' );
 	$blocks = parse_blocks( $post->post_content );
-	$assert( array_values( array_diff( Registry::names(), array( 'rise-landing/spacer', 'rise-landing/separator' ) ) ) === array_column( $blocks, 'blockName' ), 'All six sections inserted in the intended order' );
+	$assert( array( 'rise-landing/hero', 'rise-landing/services', 'rise-landing/process', 'rise-landing/benefits', 'rise-landing/faq', 'rise-landing/cta' ) === array_column( $blocks, 'blockName' ), 'All six sections inserted in the intended order' );
 	$assert( empty( $blocks[0]['attrs']['lock'] ), 'Default sections may be moved and removed' );
 	$context = new WP_Block_Editor_Context( array( 'post' => $post ) );
-	$assert( array_merge( Registry::names(), array( 'rise-landing/hero-part' ) ) === get_allowed_block_types( $context ), 'Landing editor allows eight sections and their Hero content block' );
+	$assert( array_merge( Registry::names(), array( 'rise-landing/hero-part' ) ) === get_allowed_block_types( $context ), 'Landing editor allows the Rise sections and their Hero content block' );
 	$enable = static function ( $names ) { $names[] = 'core/image'; return $names; };
 	add_filter( 'rise_landing_allowed_blocks', $enable );
 	$assert( in_array( 'core/image', get_allowed_block_types( $context ), true ), 'Allow-list filter enables an explicit additional block' );

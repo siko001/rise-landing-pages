@@ -49,6 +49,7 @@ html.lenis body {
   --rise-surface: #fff;
   --rise-text: #17332e;
   --rise-muted: #56645f;
+  --rise-form-text: var(--rise-text);
   --rise-button-text: #fff;
   --rise-font-heading: inherit;
   --rise-font-body: inherit;
@@ -1749,6 +1750,8 @@ body.rise-lp-hide-site-header #page-container {
   color: #111;
 }
 
+.rise-lp .rise-lp__form.rise-lp__section--bg-white,
+.rise-lp.rise-lp-editor--bg-white .rise-lp__form,
 .rise-lp .rise-lp__cta.rise-lp__section--bg-white,
 .rise-lp.rise-lp-editor--bg-white .rise-lp__cta {
   --rise-text: #111;
@@ -1864,6 +1867,7 @@ body.rise-lp-hide-site-header #page-container {
 }
 
 .rise-lp .rise-lp__separator-track {
+
   /* The animated transform isolates blending; give the icons a local backdrop,
      including the area covered by the enlarged medical mark. */
   background: inherit;
@@ -3151,4 +3155,137 @@ body.rise-medical-lp.rise-site :is(.rise-header, .rise-footer) {
 
 body.rise-medical-light.rise-site :is(.rise-header, .rise-footer) :is(.rise-brand img, .rise-group) {
   filter: brightness(0);
+}
+
+/* Forms share the section typography, spacing and palette on every site. */
+.rise-lp .rise-lp__section.rise-lp__form {
+  container: rise-form / inline-size;
+}
+
+.rise-lp .rise-lp__form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(30px, 4vw, 42px);
+}
+
+.rise-lp .rise-lp__form .rise-lp__form-layout .rise-lp__section-header {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+}
+
+.rise-lp .rise-lp__form .rise-lp__form-layout--below .rise-lp__section-header {
+  max-width: var(--rise-form-width, 720px);
+}
+
+.rise-lp .rise-lp__form .rise-lp__form-text--center .rise-lp__section-header {
+  text-align: center;
+}
+
+.rise-lp .rise-lp__form-text--center .rise-lp__intro {
+  margin-inline: auto;
+}
+
+.rise-lp .rise-lp__form .rise-lp__form-text--right .rise-lp__section-header {
+  text-align: right;
+}
+
+.rise-lp .rise-lp__form-text--right .rise-lp__intro {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.rise-lp .rise-lp__form-embed {
+  width: min(100%, var(--rise-form-width, 720px));
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rise-lp .rise-lp__form-embed--surface,
+.rise-lp .rise-lp__form-embed--white {
+  padding: clamp(16px, 3vw, 42px);
+  border-radius: var(--rise-radius);
+  background: var(--rise-surface);
+  color: var(--rise-medical-card-text, var(--rise-form-text));
+}
+
+.rise-lp .rise-lp__form-embed--white {
+  background: #fff;
+  color: #111;
+  --rise-medical-button-bg: var(--rise-primary);
+  --rise-medical-button-text: var(--rise-button-text);
+}
+
+.rise-lp .rise-lp__form-embed :where(form, iframe, input, select, textarea, button, embed, object),
+.rise-lp .rise-lp__form-embed > * {
+  max-width: 100%;
+}
+
+/* Keep embedded forms usable while Lenis is smoothing the outer page. */
+.rise-lp .rise-lp__form-embed iframe {
+  display: block;
+  border: 0;
+  pointer-events: auto;
+}
+
+/* Give unstyled HTML fields a baseline without affecting iframe contents. */
+:where(.rise-lp) .rise-lp__form-embed--styled :where(form > * + *) {
+  margin-block-start: 18px;
+}
+
+:where(.rise-lp) .rise-lp__form-embed--styled :where(form label) {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+:where(.rise-lp) .rise-lp__form-embed--styled :where(form input:not([type]), form input:is([type="text"], [type="email"], [type="tel"], [type="url"], [type="number"], [type="date"], [type="password"]), form select, form textarea) {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid currentcolor;
+  border-radius: var(--rise-radius);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+:where(.rise-lp) .rise-lp__form-embed--styled :where(form select option) {
+  background: #fff;
+  color: #111;
+}
+
+:where(.rise-lp) .rise-lp__form-embed--styled :where(form button:not([type]), form [type="submit"]) {
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: var(--rise-button-radius);
+  background: var(--rise-medical-button-bg, var(--rise-primary));
+  color: var(--rise-medical-button-text, var(--rise-button-text));
+  font-family: var(--rise-font-button);
+  font-size: 19px;
+  font-weight: var(--rise-button-weight);
+  font-style: var(--rise-button-style);
+  text-transform: var(--rise-button-transform);
+  cursor: pointer;
+}
+
+@container rise-form (min-width: 900px) {
+
+  .rise-lp .rise-lp__form-layout:is(.rise-lp__form-layout--left, .rise-lp__form-layout--right) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(38px, 6vw, 96px);
+  }
+
+  .rise-lp .rise-lp__form-layout--left .rise-lp__form-embed {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
 }

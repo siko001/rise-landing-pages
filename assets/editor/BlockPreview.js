@@ -412,6 +412,62 @@ function PreviewArtwork( { type } ) {
 					</Text>
 				</>
 			) }
+			{ type === 'form' && (
+				<>
+					<Intro
+						colors={ colors }
+						eyebrow="Contact us"
+						heading="Get in touch"
+					/>
+					<rect
+						x="25"
+						y="84"
+						width="402"
+						height="152"
+						rx="3"
+						fill={ colors.panel }
+					/>
+					{ [ 0, 1 ].map( ( row ) => (
+						<g
+							key={ row }
+							transform={ `translate(44 ${ 100 + row * 46 })` }
+						>
+							<rect
+								width="57"
+								height="5"
+								rx="2"
+								fill={ colors.muted }
+							/>
+							<rect
+								y="11"
+								width="364"
+								height="24"
+								rx="2"
+								fill={ colors.background }
+								stroke={ colors.muted }
+								strokeOpacity="0.5"
+							/>
+						</g>
+					) ) }
+					<rect
+						x="44"
+						y="192"
+						width="104"
+						height="30"
+						rx="2"
+						fill={ colors.accent }
+					/>
+					<Text
+						x={ 74 }
+						y={ 212 }
+						size={ 13 }
+						color={ colors.buttonText }
+						weight={ 700 }
+					>
+						Submit
+					</Text>
+				</>
+			) }
 			{ type === 'spacer' && (
 				<>
 					<rect

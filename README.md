@@ -1,6 +1,6 @@
 # Rise Landing Pages
 
-A standalone WordPress plugin for branded campaign pages on Rise Medical, Rise Fitness, and Rise Physio. Landing pages are ordinary WordPress **Pages**, rendered with a plugin-owned document and edited using eight native Gutenberg blocks. No ACF, Divi, Sage, CSS framework, or frontend JavaScript framework is required.
+A standalone WordPress plugin for branded campaign pages on Rise Medical, Rise Fitness, and Rise Physio. Landing pages are ordinary WordPress **Pages**, rendered with a plugin-owned document and edited using nine native Gutenberg blocks. No ACF, Divi, Sage, CSS framework, or frontend JavaScript framework is required.
 
 ## Requirements and installation
 
@@ -23,6 +23,16 @@ Use the **Block settings** gear on a Rise section to open its **Block** sidebar 
 In the Process block's **Process layout** panel, choose **Layout 1 — Columns** or **Layout 2 — Circle**. For the circle, set **Circle direction** to **Clockwise** (the default) or **Anticlockwise**. Both directions keep the first step in the same position. The circular layout uses the same 2–6 editable steps and stacks into a connected list in step order on narrow screens or when step text is exceptionally long. In the Hero, insert a Rise Spacer between content blocks to control their vertical separation.
 
 Edit headings and copy directly in the canvas. Select a section to adjust images, links, or its item count in the block settings. Services support 1–6 cards in three layouts: classic cards, Fitness pricing cards with badges/features/prices, and Physio image cards with optional descriptions. Physio image cards can use three or four compact columns on wide screens, wrapping to two and one as the available space narrows; they keep at least 24 px between cards. The Physio grid can start at the left edge of the section or be centered, and its cards stay close to square at up to 380 px wide in a three-column row. Fitness and Physio card borders use the brand colour on hover. In the Fitness card preview, use **Add feature** to create editable feature rows or **Add badge** to create an empty badge. Pricing buttons stay at the bottom of each card. Services can use a responsive grid or a swipeable slider that previews in Gutenberg; its counter, looping, and autoplay are optional. Clicking a service card opens its settings panel. Service item panels have move and delete buttons, with Add service beneath the list. Process supports 2–6 steps. The default six sections can be moved or removed with Gutenberg's normal controls. A Spacer block is available with separate desktop and mobile heights. The optional Rise Separator repeats editable phrases with the current brand icon and an optional RISE wordmark. Its movement can be automatic, linked to page scrolling in either direction, or still; gap, speed, and pause-on-hover controls are available when relevant. Select phrase text in Gutenberg to use the Outline toolbar and colour picker. Its background can be any Rise brand primary colour, black, or white.
+
+### Forms and HTML widgets
+
+Insert **Rise Form & HTML** on any landing page. Choose **Add embed code**, paste the complete snippet from a trusted provider, then choose **Apply embed**. In **Form layout**, position the form below the title, to the right or left of the text, or on its own. The side layouts stack text first on narrow screens. Choose the maximum form width and an optional panel colour. The gear controls the whole section background.
+
+Edit the heading, supporting text and introduction directly on the canvas. Under **Form layout → Text alignment**, choose **Left** (default), **Centred** or **Right**. This applies to all three text fields on desktop and mobile and leaves the widget in place. A placeholder keeps provider scripts out of the editor. Use the WordPress page preview to check the live form. Submitting a live preview can create a real lead. An empty block leaves no gap on the published page.
+
+- Standard TeamUp v3 lead form snippets save only the provider and form IDs. Each block targets its own container and the page loads TeamUp once. No account is configured by default.
+- For other providers, paste their HTML, iframe or script snippet. WordPress requires the `unfiltered_html` capability to save custom embeds intact. A user without it may strip scripts and iframes by resaving the page. Only paste public widget code and never include private credentials.
+- **Use Rise form styles** applies preset colours and typography to HTML fields and submit buttons. Turn it off when a provider supplies its own styles. Forms inside iframes keep the provider’s branding.
 
 ## Campaign patterns
 
@@ -115,7 +125,7 @@ add_filter( 'rise_landing_allowed_blocks', function ( $blocks, $page ) {
 }, 10, 2 );
 ```
 
-Extra blocks bring their own markup and styling requirements. All eight Rise blocks use normal Gutenberg movement and removal controls.
+Extra blocks bring their own markup and styling requirements. All nine Rise blocks use normal Gutenberg movement and removal controls.
 
 Change brand defaults at runtime (values are sanitized after filtering):
 
