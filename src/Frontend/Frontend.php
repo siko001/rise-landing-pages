@@ -182,7 +182,7 @@ class Frontend {
 		if ( 'Divi' === get_template() ) { wp_dequeue_script( 'smoothscroll' ); }
 		if ( 'risefitness' === get_template() && ( ! $fitness_site_layout || $chrome_preview ) ) { wp_dequeue_script( 'main' ); }
 		if ( $chrome_preview ) { return; }
-		wp_enqueue_script( 'rise-landing-media', RISE_LP_URL . 'assets/media.js', array(), RISE_LP_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_enqueue_script( 'rise-landing-media', RISE_LP_URL . 'assets/media.js', array(), filemtime( RISE_LP_PATH . 'assets/media.js' ) ?: RISE_LP_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_enqueue_script( 'rise-landing-frontend', RISE_LP_URL . 'assets/frontend.js', array(), RISE_LP_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_enqueue_script( 'rise-landing-marquee', RISE_LP_URL . 'assets/marquee.js', array(), RISE_LP_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		$smooth_asset_file = RISE_LP_PATH . 'build/smooth-scroll.asset.php';

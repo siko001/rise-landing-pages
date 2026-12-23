@@ -49,6 +49,10 @@ html.lenis body {
   --rise-surface: #fff;
   --rise-text: #17332e;
   --rise-muted: #56645f;
+
+  /* Preserve card contrast when a section overrides the page text colours. */
+  --rise-team-text: var(--rise-text);
+  --rise-team-muted: var(--rise-muted);
   --rise-form-text: var(--rise-text);
   --rise-button-text: #fff;
   --rise-font-heading: inherit;
@@ -513,6 +517,11 @@ html.lenis body {
   border: 1px solid var(--rise-border);
   border-radius: var(--rise-radius);
   background: var(--rise-surface);
+}
+
+.rise-lp .rise-lp__services-grid--team .rise-lp__service-card {
+  --rise-text: var(--rise-team-text);
+  --rise-muted: var(--rise-team-muted);
 }
 
 .rise-lp .rise-lp__service-media {
@@ -3155,6 +3164,281 @@ body.rise-medical-lp.rise-site :is(.rise-header, .rise-footer) {
 
 body.rise-medical-light.rise-site :is(.rise-header, .rise-footer) :is(.rise-brand img, .rise-group) {
   filter: brightness(0);
+}
+
+/* Team portraits use the image's own dimensions when the ratio is auto. */
+.rise-lp .rise-lp__services-grid--team .rise-lp__service-media {
+  flex: none;
+  aspect-ratio: auto;
+}
+
+.rise-lp .rise-lp__services-grid--team .rise-lp__service-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--rise-team-ratio, 4 / 5);
+  object-fit: var(--rise-team-fit, cover);
+  object-position: var(--rise-team-position, var(--rise-media-position, 50% 35%));
+}
+
+.rise-lp .rise-lp__services-grid--team .rise-lp__service-content {
+  padding: clamp(18px, 1.65vw, 31px);
+  overflow-wrap: anywhere;
+}
+
+.rise-lp .rise-lp__services-grid--team .rise-lp__card-copy {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.rise-lp .rise-lp__team-role {
+  margin: 0;
+  padding: 0;
+  color: var(--rise-muted);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.rise-lp .rise-lp__team-role + .rise-lp__card-copy {
+  margin-top: calc(-0.6 * var(--rise-services-card-text-gap, 16px));
+}
+
+.rise-lp .rise-lp__team-more,
+.rise-lp .rise-lp__profile-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--rise-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rise-lp .rise-lp__team-more {
+  gap: 0.75em;
+  max-width: 100%;
+  text-align: start;
+}
+
+.rise-lp .rise-lp__team-more::after {
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-top: 2px solid;
+  border-inline-end: 2px solid;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.rise-lp:is(.rise-lp--fitness-buttons, .rise-lp--physio) .rise-lp__team-more::after {
+  border-color: var(--rise-primary);
+}
+
+.rise-lp .rise-lp__team-more:dir(rtl)::after {
+  transform: rotate(-45deg);
+}
+
+.rise-lp .rise-lp__team-more:is(:hover, :focus-visible) {
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .rise-lp .rise-lp__team-more::after {
+    translate: 0;
+    transition: translate 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rise-lp .rise-lp__team-more:hover::after {
+    translate: 6px;
+  }
+
+  .rise-lp .rise-lp__team-more:dir(rtl):hover::after {
+    translate: -6px;
+  }
+}
+
+html:has(.rise-lp .rise-lp__profile[open]) {
+  overflow: hidden;
+}
+
+.rise-lp .rise-lp__profile {
+  position: fixed;
+  inset: 0;
+  width: min(680px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--rise-radius);
+  background: var(--rise-surface);
+  color: var(--rise-text);
+  font: inherit;
+  text-align: start;
+}
+
+.rise-lp .rise-lp__profile::backdrop {
+  background: rgba(8, 18, 30, 0.65);
+}
+
+@keyframes rise-profile-in {
+
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise-backdrop-in {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .rise-lp .rise-lp__profile[open] {
+    animation: rise-profile-in 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rise-lp .rise-lp__profile[open]::backdrop {
+    animation: rise-backdrop-in 280ms ease-out;
+  }
+}
+
+.rise-lp .rise-lp__profile-close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rise-surface);
+  font: 30px/1 sans-serif;
+}
+
+.rise-lp .rise-lp__profile-close:hover {
+  color: #f22232;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .rise-lp .rise-lp__profile-close {
+    transition: color 220ms ease-in-out;
+  }
+}
+
+.rise-lp .rise-lp__team-more:focus-visible,
+.rise-lp .rise-lp__profile-close:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.rise-lp .rise-lp__profile-content {
+  max-height: inherit;
+  padding: clamp(24px, 5vw, 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rise-lp .rise-lp__profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-inline-end: 28px;
+}
+
+.rise-lp .rise-lp__profile-header .rise-lp__service-media {
+  width: 144px;
+  border-radius: var(--rise-radius);
+}
+
+.rise-lp .rise-lp__profile-header > :last-child {
+  min-width: 0;
+}
+
+@media (max-width: 540px) {
+
+  .rise-lp .rise-lp__profile-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-inline-end: 0;
+  }
+
+  .rise-lp .rise-lp__profile-header .rise-lp__service-media {
+    width: 112px;
+  }
+
+  .rise-lp .rise-lp__profile-header > :only-child {
+    padding-inline-end: 36px;
+  }
+}
+
+.rise-lp .rise-lp__profile .rise-lp__profile-content .rise-lp__card-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.rise-lp .rise-lp__profile-content .rise-lp__team-role {
+  margin-top: 8px;
+}
+
+.rise-lp .rise-lp__profile-content .rise-lp__card-copy {
+  margin-top: 24px;
+}
+
+.rise-lp .rise-lp__profile-content p + p {
+  margin-top: 1em;
+}
+
+/* Narrow theme columns and editor canvases can be smaller than the viewport. */
+.rise-lp .rise-lp__container:has(.rise-lp__services-grid--team) {
+  container-type: inline-size;
+}
+
+@media (min-width: 768px) {
+
+  @container (max-width: 1080px) {
+
+    .rise-lp .rise-lp__services-grid--team:not(.rise-lp__services-grid--slider, :has(> :only-child)) {
+      grid-template-columns: repeat(min(var(--rise-services-columns, 3), 2), minmax(0, 1fr));
+    }
+
+    .rise-lp .rise-lp__services-grid--team.rise-lp__services-grid--slider .rise-lp__service-card {
+      flex-basis: calc((100% - 24px) / 2);
+    }
+  }
+
+  @container (max-width: 460px) {
+
+    .rise-lp .rise-lp__services-grid--team:not(.rise-lp__services-grid--slider, :has(> :only-child)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rise-lp .rise-lp__services-grid--team.rise-lp__services-grid--slider .rise-lp__service-card {
+      flex-basis: 100%;
+    }
+  }
 }
 
 /* Forms share the section typography, spacing and palette on every site. */

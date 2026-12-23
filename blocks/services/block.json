@@ -6,7 +6,7 @@
 	"title": "Rise Services",
 	"category": "rise-landing",
 	"icon": "grid-view",
-	"description": "Show one to six services, products or programmes.",
+	"description": "Show services, products, programmes or team members.",
 	"textdomain": "rise-landing-pages",
 	"editorScript": "rise-landing-editor",
 	"example": {
@@ -81,8 +81,19 @@
 		"cardLayout": {
 			"type": "string",
 			"default": "standard",
-			"enum": [ "standard", "pricing", "image" ]
+			"enum": [ "standard", "pricing", "image", "team" ]
 		},
+		"teamImageRatio": {
+			"type": "string",
+			"default": "4:5",
+			"enum": [ "4:5", "5:6", "3:4", "1:1", "4:3", "3:2", "original" ]
+		},
+		"teamImageFit": {
+			"type": "string",
+			"default": "cover",
+			"enum": [ "cover", "contain" ]
+		},
+		"biographyLabel": { "type": "string", "default": "Read more" },
 		"imageGridAlignment": {
 			"type": "string",
 			"default": "start",

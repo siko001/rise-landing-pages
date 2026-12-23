@@ -2,7 +2,8 @@ import spacer from '../blocks/spacer/block.json';
 import Spacer from './editor/Spacer';
 import separator from '../blocks/separator/block.json';
 import Separator from './editor/Separator';
-import { registerBlockType } from '@wordpress/blocks';
+import { __ } from '@wordpress/i18n';
+import { registerBlockType, registerBlockVariation } from '@wordpress/blocks';
 import { InnerBlocks } from '@wordpress/block-editor';
 import { RawHTML } from '@wordpress/element';
 import { registerPlugin } from '@wordpress/plugins';
@@ -66,6 +67,36 @@ registerBlockType( form.name, {
 				<InnerBlocks.Content />
 			) : null,
 	} );
+} );
+
+registerBlockVariation( services.name, {
+	name: 'team',
+	title: __( 'Rise Team', 'rise-landing-pages' ),
+	description: __(
+		'Introduce people with portraits and expandable biographies.',
+		'rise-landing-pages'
+	),
+	icon: 'groups',
+	keywords: [
+		__( 'staff', 'rise-landing-pages' ),
+		__( 'people', 'rise-landing-pages' ),
+	],
+	scope: [ 'inserter' ],
+	isActive: [ 'cardLayout' ],
+	attributes: {
+		cardLayout: 'team',
+		displayMode: 'grid',
+		gridColumns: 4,
+		eyebrow: '',
+		heading: __( 'Meet the team', 'rise-landing-pages' ),
+		intro: '',
+		items: Array.from( { length: 4 }, () => ( {
+			title: '',
+			role: '',
+			description: '',
+			biography: '',
+		} ) ),
+	},
 } );
 
 if ( window.riseLandingEditor?.isLanding ) {

@@ -458,6 +458,53 @@ class Renderer {
 		return $html . '</div></section>';
 	}
 
+	/** A team layout reuses the service title, summary and portrait when switching layouts. */
+	private static function team_card( $item, $attributes ) {
+		$ratios = array( '4:5' => '4 / 5', '5:6' => '5 / 6', '3:4' => '3 / 4', '1:1' => '1 / 1', '4:3' => '4 / 3', '3:2' => '3 / 2', 'original' => 'auto' );
+		$ratio = $ratios[ self::value( $attributes, 'teamImageRatio' ) ] ?? '4 / 5';
+		$fit = 'contain' === self::value( $attributes, 'teamImageFit' ) ? 'contain' : 'cover';
+		$item['mediaFit'] = $fit;
+		if ( 'contain' === $fit || 'auto' === $ratio ) {
+			$item['focalX'] = 50;
+			$item['focalY'] = 50;
+		} else {
+			$item['focalY'] = self::number( $item, 'focalY', 35, 0, 100 );
+		}
+		$image = 'video' === self::value( $item, 'mediaType' ) ? '' : self::image( $item, 'rise-lp__service-image' );
+		$name = self::heading_text( self::value( $item, 'title' ) );
+		$role = self::heading_text( self::value( $item, 'role' ) );
+		$summary = self::rich_text( self::value( $item, 'description' ) );
+		$bio = self::rich_text( self::value( $item, 'biography' ) );
+		$has_bio = '' !== trim( wp_strip_all_tags( str_replace( '&nbsp;', ' ', $bio ) ) );
+		if ( ! $image && ! $name && ! $role && ! $summary && ! $has_bio ) {
+			return '';
+		}
+		$html = '<article class="rise-lp__service-card">';
+		$portrait = $image ? '<div class="rise-lp__service-media" style="--rise-team-ratio:' . esc_attr( $ratio ) . '">' . $image . '</div>' : '';
+		$html .= $portrait;
+		$html .= '<div class="rise-lp__service-content">';
+		if ( $name ) {
+			$html .= '<h3 class="rise-lp__card-title">' . $name . '</h3>';
+		}
+		$role_html = $role ? '<p class="rise-lp__team-role">' . $role . '</p>' : '';
+		$html .= $role_html;
+		if ( $summary ) {
+			$html .= '<div class="rise-lp__card-copy">' . $summary . '</div>';
+		}
+		if ( $has_bio ) {
+			$id = wp_unique_id( 'rise-profile-' );
+			$label = trim( self::value( $attributes, 'biographyLabel' ) ) ?: __( 'Read more', 'rise-landing-pages' );
+			$title = $name ?: esc_html__( 'Biography', 'rise-landing-pages' );
+			$html .= '<button type="button" class="rise-lp__team-more" data-rise-biography aria-haspopup="dialog" aria-controls="' . $id . '" aria-label="' . esc_attr( $label . ' — ' . wp_strip_all_tags( $title ) ) . '">' . esc_html( $label ) . '</button>';
+			$html .= '<dialog class="rise-lp__profile" id="' . $id . '" data-rise-profile data-lenis-prevent aria-labelledby="' . $id . '-title">';
+			$html .= '<button type="button" class="rise-lp__profile-close" data-rise-close autofocus aria-label="' . esc_attr__( 'Close biography', 'rise-landing-pages' ) . '"><span aria-hidden="true">&times;</span></button>';
+			$html .= '<div class="rise-lp__profile-content"><div class="rise-lp__profile-header">' . $portrait;
+			$html .= '<div><h2 class="rise-lp__card-title" id="' . $id . '-title">' . $title . '</h2>' . $role_html . '</div></div>';
+			$html .= '<div class="rise-lp__card-copy">' . $bio . '</div></div></dialog>';
+		}
+		return $html . '</div></article>';
+	}
+
 	private static function services( $attributes, $block = null ) {
 		$id   = wp_unique_id( 'rise-services-' );
 		$html = self::section_open( 'services', $attributes, $id ) . self::section_header( $attributes, $id );
@@ -474,8 +521,9 @@ class Renderer {
 			$html .= '<div class="rise-lp__services-spacers">' . $spacers . '</div>';
 		}
 		$layout = self::value( $attributes, 'cardLayout', 'standard' );
-		$layout = in_array( $layout, array( 'standard', 'pricing', 'image' ), true ) ? $layout : 'standard';
+		$layout = in_array( $layout, array( 'standard', 'pricing', 'image', 'team' ), true ) ? $layout : 'standard';
 		$slider = 'slider' === self::value( $attributes, 'displayMode', 'slider' );
+		$slider_label = 'team' === $layout ? __( 'Team — swipe or use the navigation controls', 'rise-landing-pages' ) : __( 'Services — swipe or use the navigation controls', 'rise-landing-pages' );
 		$grid_id = wp_unique_id( 'rise-services-track-' );
 		$grid_classes = 'rise-lp__services-grid rise-lp__services-grid--' . $layout;
 		if ( 'image' === $layout ) {
@@ -489,8 +537,12 @@ class Renderer {
 		if ( $slider ) {
 			$grid_classes .= ' rise-lp__services-grid--slider';
 		}
-		$html .= '<div class="' . esc_attr( $grid_classes ) . '" id="' . esc_attr( $grid_id ) . '"' . ( $slider ? ' data-rise-slider data-loop="' . ( ! empty( $attributes['sliderLoop'] ) ? 'true' : 'false' ) . '" data-autoplay="' . ( ! empty( $attributes['sliderAutoplay'] ) ? 'true' : 'false' ) . '" data-autoplay-interval="' . esc_attr( self::number( $attributes, 'sliderAutoplayInterval', 5, 2, 15 ) ) . '" tabindex="0" role="region" aria-label="' . esc_attr__( 'Services — swipe or use the navigation controls', 'rise-landing-pages' ) . '"' : '' ) . '>';
-		foreach ( self::items( $attributes, 6 ) as $item ) {
+		$html .= '<div class="' . esc_attr( $grid_classes ) . '" id="' . esc_attr( $grid_id ) . '"' . ( $slider ? ' data-rise-slider data-loop="' . ( ! empty( $attributes['sliderLoop'] ) ? 'true' : 'false' ) . '" data-autoplay="' . ( ! empty( $attributes['sliderAutoplay'] ) ? 'true' : 'false' ) . '" data-autoplay-interval="' . esc_attr( self::number( $attributes, 'sliderAutoplayInterval', 5, 2, 15 ) ) . '" tabindex="0" role="region" aria-label="' . esc_attr( $slider_label ) . '"' : '' ) . '>';
+		foreach ( self::items( $attributes, 'team' === $layout ? 24 : 6 ) as $item ) {
+			if ( 'team' === $layout ) {
+				$html .= self::team_card( $item, $attributes );
+				continue;
+			}
 			$html .= '<article class="rise-lp__service-card">';
 			if ( 'pricing' === $layout && self::value( $item, 'badge' ) ) {
 				$html .= '<span class="rise-lp__service-badge">' . esc_html( self::value( $item, 'badge' ) ) . '</span>';

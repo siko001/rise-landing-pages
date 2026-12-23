@@ -4,7 +4,7 @@ Tags: landing-pages, block-editor, campaign, pages
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.84
+Stable tag: 1.1.85
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,12 +15,18 @@ Create normal WordPress pages with a guided block editor, brand presets, optiona
 
 Insert Rise Form & HTML to embed a TeamUp lead form or another trusted provider's widget below or beside the introduction, or on its own. WordPress unfiltered HTML permission is required for custom scripts and iframes.
 
+Insert Rise Team or choose Layout 4 — team members in Rise Services. Use a grid or slider, choose how portraits are cropped and add a full biography to show a Read more button. The cards and dialogs follow the site's brand settings.
+
 == Installation ==
 1. Upload and activate Rise Landing Pages.
 2. Configure Rise Landing Pages > Settings for this site.
 3. Choose Add Landing Page, edit the default sections, and publish.
 
 == Changelog ==
+= 1.1.85 =
+* Add Rise Team to the inserter and the Services layout picker across all presets.
+* Support up to 24 team members with portrait framing, roles, summaries and accessible biography dialogs.
+
 = 1.1.84 =
 * Add Rise Form & HTML for TeamUp lead forms and other trusted HTML, iframe and script embeds across all presets.
 * Place the form below the title, on either side of the text or on its own. Align the introduction left by default, centred or right.

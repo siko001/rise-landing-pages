@@ -20,6 +20,7 @@ import { createBlock } from '@wordpress/blocks';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { __, sprintf } from '@wordpress/i18n';
 import { colorPresets } from './color-presets';
+import { TeamCard, TeamLayoutControls, TeamMemberControls } from './Team';
 import EditableButton from './EditableButton';
 import SpacerInserter from './SpacerInserter';
 import {
@@ -521,7 +522,20 @@ export default function Collection( {
 	setAttributes,
 	clientId,
 } ) {
-	const config = SECTIONS[ type ];
+	const isTeam = type === 'services' && attributes.cardLayout === 'team';
+	const centeredBenefits =
+		type === 'benefits' &&
+		attributes.layout === 'center' &&
+		attributes.centerItems;
+	const config = isTeam
+		? {
+				...SECTIONS.services,
+				title: __( 'Team', 'rise-landing-pages' ),
+				item: __( 'Team member', 'rise-landing-pages' ),
+				add: __( 'Add team member', 'rise-landing-pages' ),
+				max: 24,
+		  }
+		: SECTIONS[ type ];
 	const sectionSpacerCount = useSelect(
 		( select ) =>
 			[ 'services', 'process' ].includes( type )
@@ -536,7 +550,7 @@ export default function Collection( {
 	const { insertBlock } = useDispatch( 'core/block-editor' );
 	const defaults = useDefaults();
 	const items = Array.isArray( attributes.items ) ? attributes.items : [];
-	const serviceLayout = [ 'pricing', 'image' ].includes(
+	const serviceLayout = [ 'pricing', 'image', 'team' ].includes(
 		attributes.cardLayout
 	)
 		? attributes.cardLayout
@@ -946,6 +960,14 @@ export default function Collection( {
 						<SelectControl
 							label={ __( 'Card layout', 'rise-landing-pages' ) }
 							value={ serviceLayout }
+							help={
+								! isTeam && items.length > config.max
+									? __(
+											'Only the first six cards appear on the site in this layout. All members are kept when switching back to Team.',
+											'rise-landing-pages'
+									  )
+									: undefined
+							}
 							options={ [
 								{
 									label: __(
@@ -968,6 +990,13 @@ export default function Collection( {
 									),
 									value: 'image',
 								},
+								{
+									label: __(
+										'Layout 4 — team members',
+										'rise-landing-pages'
+									),
+									value: 'team',
+								},
 							] }
 							onChange={ ( cardLayout ) =>
 								setAttributes( {
@@ -985,6 +1014,12 @@ export default function Collection( {
 								} )
 							}
 						/>
+						{ isTeam && (
+							<TeamLayoutControls
+								attributes={ attributes }
+								setAttributes={ setAttributes }
+							/>
+						) }
 						<SelectControl
 							label={ __( 'Display', 'rise-landing-pages' ) }
 							value={ attributes.displayMode || 'slider' }
@@ -1396,7 +1431,17 @@ export default function Collection( {
 										}
 									/>
 								) }
+							{ isTeam && (
+								<TeamMemberControls
+									attributes={ attributes }
+									item={ item }
+									onChange={ ( values ) =>
+										updateItem( index, values )
+									}
+								/>
+							) }
 							{ ( ( type === 'services' &&
+								! isTeam &&
 								serviceLayout !== 'pricing' ) ||
 								( type === 'process' &&
 									processMarkerMode === 'items' ) ) && (
@@ -1454,6 +1499,7 @@ export default function Collection( {
 								</>
 							) }
 							{ type === 'services' &&
+								! isTeam &&
 								serviceLayout !== 'pricing' &&
 								( item.imageId > 0 || item.imageUrl ) && (
 									<>
@@ -1906,9 +1952,17 @@ export default function Collection( {
 													}
 												/>
 											) ) }
-										{ type === 'benefits' &&
-										attributes.layout === 'center' &&
-										attributes.centerItems ? (
+										{ isTeam && (
+											<TeamCard
+												attributes={ attributes }
+												item={ item }
+												index={ index }
+												onChange={ ( values ) =>
+													updateItem( index, values )
+												}
+											/>
+										) }
+										{ centeredBenefits && (
 											<CenteredBenefitFields
 												item={ item }
 												index={ index }
@@ -1936,7 +1990,8 @@ export default function Collection( {
 													)
 												}
 											/>
-										) : (
+										) }
+										{ ! isTeam && ! centeredBenefits && (
 											<>
 												{ type === 'process' && (
 													<ProcessMarker

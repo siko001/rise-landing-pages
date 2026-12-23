@@ -1142,6 +1142,14 @@
 	}
 }
 
+.rise-lp-editor__biography-field {
+	min-height: 12em;
+	margin-bottom: 20px;
+	padding: 16px;
+	border: 1px solid #949494;
+	line-height: 1.65;
+}
+
 .rise-lp-editor .rise-lp-editor__form-placeholder {
 	display: grid;
 	justify-items: center;

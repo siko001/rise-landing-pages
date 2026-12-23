@@ -1,7 +1,48 @@
-/** Native media and scroll-snap sliders; no frontend framework or global selectors. */
+/** Native media, profile dialogs and scroll-snap sliders. */
 ( () => {
 	const initialize = () => {
 		const reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' );
+		document
+			.querySelectorAll( '.rise-lp button[data-rise-biography]' )
+			.forEach( ( trigger ) => {
+				const dialog = document.getElementById(
+					trigger.getAttribute( 'aria-controls' )
+				);
+				if ( ! dialog?.matches( 'dialog[data-rise-profile]' ) ) {
+					return;
+				}
+				const content = dialog.querySelector(
+					'.rise-lp__profile-content'
+				);
+				trigger.addEventListener( 'click', () => {
+					// Native modal dialogs contain focus and handle Escape.
+					dialog.showModal();
+					dialog.scrollTop = 0;
+					if ( content ) {
+						content.scrollTop = 0;
+					}
+				} );
+				dialog.addEventListener( 'close', () => {
+					// Pointer activation doesn't always focus the opener in Safari.
+					trigger.focus( { preventScroll: true } );
+				} );
+				dialog.addEventListener( 'click', ( event ) => {
+					if ( event.target.closest( '[data-rise-close]' ) ) {
+						dialog.close();
+					} else if ( event.target === dialog ) {
+						// Backdrop clicks target the dialog, as does its padding.
+						const rect = dialog.getBoundingClientRect();
+						if (
+							event.clientX < rect.left ||
+							event.clientX > rect.right ||
+							event.clientY < rect.top ||
+							event.clientY > rect.bottom
+						) {
+							dialog.close();
+						}
+					}
+				} );
+			} );
 		document
 			.querySelectorAll( '.rise-lp [data-rise-video]' )
 			.forEach( ( video ) => {
@@ -133,6 +174,9 @@
 						if (
 							reduced.matches ||
 							document.hidden ||
+							document.querySelector(
+								'.rise-lp dialog[data-rise-profile][open]'
+							) ||
 							track.matches( ':hover' ) ||
 							controls.matches( ':hover' ) ||
 							track.contains(
